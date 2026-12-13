@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seyed Reza Abdipour Mehrian — MD · MPH</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <style>
     /* ── TOKENS ─────────────────────────────────────── */
     :root {
@@ -322,9 +320,27 @@
     }
 
     /* ── SCROLL REVEAL ──────────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
-    .reveal.visible { opacity: 1; transform: none; }
-  @media(max-width:760px){.nav-inner{flex-wrap:wrap;height:auto;gap:6px}.nav-links{gap:8px}.hero-links,.badge{max-width:100%;overflow-wrap:anywhere}nav{position:static}}</style>
+
+    section { scroll-margin-top: 85px; }
+    .badge, .contact-item, .edu-card > div, .tl-item > div { min-width:0; overflow-wrap:anywhere; }
+    .nav-links .language { color:var(--accent); font-weight:600; }
+    .badge[href$=".pdf"] { background:var(--accent-lt); color:var(--accent); }
+    :lang(fa) { letter-spacing:normal; }
+    html[dir=rtl] { --sans:Tahoma, sans-serif; --serif:Tahoma, sans-serif; --mono:Tahoma, sans-serif; }
+    [dir=rtl] body * { letter-spacing:normal; }
+    [dir=rtl] .timeline::before { left:auto; right:11px; }
+    [dir=rtl] .hero-name { line-height:1.55; font-size:clamp(2rem,5vw,3.5rem); }
+    [dir=rtl] em { font-style:normal; }
+    [dir=rtl] .hero-bio, [dir=rtl] .tl-desc { line-height:2; }
+    [dir=rtl] .pub-item, .contact-item, .badge[href^=mailto], .stat-num { direction:ltr; }
+    @media(max-width:800px){
+      nav { position:static; }
+      .nav-inner { flex-wrap:wrap; height:auto; gap:8px; }
+      .nav-links { gap:8px 14px; }
+      .skills-grid { grid-template-columns:1fr; }
+      section { scroll-margin-top:12px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -332,7 +348,8 @@
 <nav>
   <div class="nav-inner">
     <span class="nav-name">Reza Abdipour Mehrian</span>
-    <div class="nav-links"><a lang="fa" href="fa.html">فارسی</a>
+    <div class="nav-links">
+      <a class="language" lang="fa" hreflang="fa" href="fa.html">فارسی</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
       <a href="#publications">Publications</a>
@@ -343,13 +360,21 @@
 </nav>
 
 <!-- ── HERO ── -->
-<header class="reveal">
-  <p class="hero-eyebrow">Physician · MBA student </p>
+<header id="about">
+  <p class="hero-eyebrow">Physician · Researcher </p>
   <h1 class="hero-name">Seyed Reza<br><em>Abdipour Mehrian</em></h1>
-  <p class="hero-title">MD · MPH &nbsp;|&nbsp; Physician | Business Management, Technology & Health</p>
+  <p class="hero-title">MD · MPH &nbsp;|&nbsp; Clinical Research · Public Health · Data Science</p>
   <div class="hero-divider"></div>
-  <p class="hero-bio">I am a physician and MBA student with experience bringing clinicians, hospital leaders and IT teams together to set priorities for digital health projects. I draw on my experience managing operations and founding a consultancy to improve business processes and develop new services.</p>
-  <div class="hero-links"><a class="badge" href="Reza-Abdipour-EN.pdf">English résumé</a><a class="badge" lang="fa" href="fa.html">صفحه فارسی و رزومه</a><a class="badge" href="cv.pdf">Academic CV</a>
+  <p class="hero-bio">
+    Physician-scientist at the intersection of clinical medicine, epidemiology, and health data science. 
+    Currently managing the Clinical Research Development Center at Amir Oncology Hospital, 
+    Shiraz University of Medical Sciences — building evidence-based systems that bridge hospital data 
+    and patient outcomes. I also lead a healthcare R&amp;D consultancy and am pursuing an MBA in technology management.
+  </p>
+  <div class="hero-links">
+    <a class="badge" href="cv.pdf">Academic CV</a>
+    <a class="badge" href="Reza-Abdipour-EN.pdf">English résumé</a>
+    <a class="badge" lang="fa" href="Reza-Abdipour-FA.pdf">رزومه فارسی</a>
     <a class="badge" href="mailto:Reza.abdipour96@gmail.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
       Email
@@ -378,7 +403,7 @@
 </header>
 
 <!-- ── STATS ── -->
-<div class="stats-bar reveal">
+<div id="metrics" class="stats-bar">
   <div class="stats-inner">
     <div class="stat">
       <div class="stat-num">19</div>
@@ -400,9 +425,22 @@
 </div>
 
 <!-- ── EDUCATION ── -->
-<section id="education" class="reveal">
+<section id="education">
   <p class="section-label">Academic Background</p>
-  <div class="edu-grid"><div class="edu-card"><div><div class="edu-degree">Master of Business Administration (MBA), Technology concentration</div><div class="edu-inst">Allameh Tabatabai University | Sep 2026 – Present</div></div></div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="edu-degree">Master of Business Administration (MBA)</div>
+        <div class="edu-inst">Allameh Tabatabai University, Iran</div>
+      </div>
+      <div class="edu-meta">
+        <span class="chip">Sep 2026 – Present</span>
+        <span class="chip teal">Technology</span>
+      </div>
+    </div>
     <div class="edu-card">
       <div class="edu-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
@@ -434,18 +472,45 @@
 </section>
 
 <!-- ── EXPERIENCE ── -->
-<section id="experience" class="reveal">
-  <p class="section-label">Professional Experience</p>
-  <div class="timeline"><div class="tl-item"><div class="tl-dot"></div><div><div class="tl-period">2025 – Present</div><div class="tl-role">Founder & CEO</div><div class="tl-org">Andisheh Varzan Salamat Iranian (AWSI)</div><p class="tl-desc">Designed consulting services for digital transformation planning, disease registries and clinical data governance. Built a team of clinicians, data analysts and software developers to deliver client projects.</p></div></div>
-<div class="tl-item"><div class="tl-dot"></div><div><div class="tl-period">Current role</div><div class="tl-role">Manager, Clinical Research Development Center</div><div class="tl-org">Amir Oncology Hospital, Shiraz University of Medical Sciences</div><p class="tl-desc">Led projects to implement electronic medical records, design drug interaction alerts and establish a cancer registry. Worked with hospital leaders to define indicators for measuring quality of care.</p></div></div>
-<div class="tl-item"><div class="tl-dot"></div><div><div class="tl-period">Started Feb 2022</div><div class="tl-role">Postdoctoral Research Assistant</div><div class="tl-org">Health Policy Research Center, Shiraz University of Medical Sciences</div><p class="tl-desc">Helped design and implement Synapse, a platform for collecting research on traditional Persian medicine. Mapped stakeholder networks to identify influential participants and barriers to adopting research findings.</p></div></div>
-<div class="tl-item"><div class="tl-dot"></div><div><div class="tl-period">2020 – 2023</div><div class="tl-role">Earlier operations roles</div><div class="tl-org">Shiraz</div><p class="tl-desc">Laboratory Manager, Soha Laboratory (2022–23). Operations Manager, Hermes Laboratory (2020–22), overseeing laboratory workflows and staff. Also served as Operations Manager at Liosa Pharmed Parseh for two months in 2022.</p></div></div>
-</div></section>
+<section id="experience">
+  <p class="section-label">Academic &amp; Professional Experience</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-period">2025 – Present</div><div class="tl-role">Founder & CEO</div><div class="tl-org">Andisheh Varzan Salamat Iranian (AWSI)</div><p class="tl-desc">Designed consulting services for digital transformation planning, disease registries and clinical data governance. Built a team of clinicians, data analysts and software developers to deliver client projects.</p></div></div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-period">Nov 2024 – Present</div>
+        <div id="projects" class="tl-role">Clinical Research Development Center (ACRDC) Manager</div>
+        <div class="tl-org">Amir Oncology Hospital · Shiraz University of Medical Sciences</div>
+        <p class="tl-desc">
+          Leading applied research initiatives to improve quality of care at the oncology hospital. 
+          Key projects include implementation of an electronic medical record system, a drug-drug interaction 
+          clinical decision support system, a hospital-based cancer registry, and a patient decision aid web 
+          tool built on social media text mining. I also work with hospital leaders to define quality indicators.
+        </p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot teal"></div>
+      <div>
+        <div class="tl-period">Feb 2022 – Oct 2024</div>
+        <div class="tl-role">Postdoctoral Research Assistant</div>
+        <div class="tl-org">Health Policy Research Center · Shiraz University of Medical Sciences</div>
+        <p class="tl-desc">
+          Conducted stakeholder analysis and social network analysis to make complementary and alternative 
+          medicine (traditional Persian medicine) more evidence-based — published in BMC Complementary 
+          Medicine and Therapies. I helped build Synapse to bring research evidence together.
+        </p>
+      </div>
+    </div>
+    <div class="tl-item"><div class="tl-dot"></div><div><div class="tl-period">2020 – 2023</div><div class="tl-role">Earlier operations roles</div><div class="tl-org">Shiraz</div><p class="tl-desc">Laboratory Manager, Soha Laboratory (2022–23). Operations Manager, Hermes Laboratory (2020–22), overseeing laboratory workflows and staff. Also served as Operations Manager at Liosa Pharmed Parseh for two months in 2022.</p></div></div>
+  </div>
+</section>
 
 <!-- ── PUBLICATIONS ── -->
-<section id="publications" class="reveal">
+<section id="publications">
   <p class="section-label">Selected Publications</p>
-  <div class="pub-list">
+  <div id="pubs" class="pub-list">
 
     <div class="pub-item">
       <div class="pub-title">How Similar Are Drug Data and Disease Self-report? Estimating the Prevalence of Chronic Diseases in Less Developed Settings</div>
@@ -511,7 +576,7 @@
 </section>
 
 <!-- ── SKILLS ── -->
-<section id="skills" class="reveal">
+<section id="skills">
   <p class="section-label">Skills &amp; Tools</p>
   <div class="skills-grid">
     <div class="skill-group">
@@ -572,7 +637,7 @@
 </section>
 
 <!-- ── CONTACT ── -->
-<section id="contact" class="reveal">
+<section id="contact">
   <p class="section-label">Get in Touch</p>
   <h2 class="section-title">Let's connect</h2>
   <div class="contact-grid">
@@ -599,13 +664,5 @@
   © 2026 Seyed Reza Abdipour Mehrian &nbsp;·&nbsp; rezaabdipour.ir
 </footer>
 
-<script>
-  // Scroll reveal
-  const observer = new IntersectionObserver(
-    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-    { threshold: 0.08 }
-  );
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
 </body>
 </html>
