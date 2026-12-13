@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سید رضا عبدی‌پور مهریان — MD · MPH</title>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("fonts/Vazirmatn.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
     /* ── TOKENS ─────────────────────────────────────── */
     :root {
       --ink:        #0f1117;
@@ -326,10 +332,23 @@
     .nav-links .language { color:var(--accent); font-weight:600; }
     .badge[href$=".pdf"] { background:var(--accent-lt); color:var(--accent); }
     :lang(fa) { letter-spacing:normal; }
-    html[dir=rtl] { --sans:Tahoma, sans-serif; --serif:Tahoma, sans-serif; --mono:Tahoma, sans-serif; }
+    html[dir=rtl] {
+      --sans: Vazirmatn, Tahoma, sans-serif;
+      --serif: var(--sans);
+      --mono: var(--sans);
+    }
+    .nav-name, .edu-degree, .tl-role { font-weight: 750; font-size: 1.08rem; }
+    .nav-links a, .badge, .stag, .chip, .tl-period, .stat-label { font-size: .88rem; }
+    .hero-eyebrow, .skill-group-title { font-size: .94rem; font-weight: 650; }
+    .hero-title { font-size: 1.12rem; font-weight: 450; text-wrap: balance; }
+    .hero-bio { font-size: 1.05rem; }
+    .tl-desc, .edu-inst, .tl-org { font-size: .97rem; }
+    .section-label { font-size: 1.18rem; font-weight: 800; }
+    .section-title { line-height: 1.6; }
+    .stat-num { font-weight: 750; }
     [dir=rtl] body * { letter-spacing:normal; }
     [dir=rtl] .timeline::before { left:auto; right:11px; }
-    [dir=rtl] .hero-name { line-height:1.55; font-size:clamp(2rem,5vw,3.5rem); }
+    [dir=rtl] .hero-name { line-height:1.4; font-size:clamp(2rem,5vw,3.5rem); font-weight:800; }
     [dir=rtl] em { font-style:normal; }
     [dir=rtl] .hero-bio, [dir=rtl] .tl-desc { line-height:2; }
     [dir=rtl] .pub-item, .contact-item, .badge[href^=mailto], .stat-num { direction:ltr; }
